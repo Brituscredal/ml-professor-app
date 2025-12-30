@@ -1,0 +1,44 @@
+# ML App “Professor” — Streamlit
+
+App simples para:
+- carregar dataset (CSV),
+- decidir ação (treinar / retreinar / prever),
+- treinar baseline (scikit-learn),
+- gerar previsões em lote,
+- salvar modelo e registrar logs.
+
+## Requisitos
+- Python (recomendado: versão atual do sistema)
+- Virtualenv
+
+## Instalação
+1) Criar e ativar venv
+- Windows (PowerShell):
+  - `py -m venv .venv`
+  - `.\.venv\Scripts\Activate.ps1`
+- Linux/Mac:
+  - `python3 -m venv .venv`
+  - `source .venv/bin/activate`
+
+2) Instalar dependências
+- `pip install -r requirements.txt`
+
+## Rodar o app
+- `streamlit run app.py`
+
+## Fluxo de uso
+1) **Upload do CSV histórico**
+2) **Escolher target** e clicar em **Treinar baseline**
+   - salva em: `models/model.joblib`
+   - métricas em: `models/metadata.json`
+   - log em: `logs/events.csv`
+3) **Upload do CSV para previsão**
+4) Clicar em **Prever agora**
+   - gera `prediction`
+   - permite download `predicoes.csv`
+   - log em: `logs/predictions.csv`
+
+## Estrutura
+- `src/` funções do app (agente, treino, validação, persistência)
+- `models/` modelo e metadata (não versionar por padrão)
+- `logs/` logs de treino e previsões (não versionar por padrão)
